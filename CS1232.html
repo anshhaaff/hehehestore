@@ -1,0 +1,208 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+<title>Anshhaa Electronics Store</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background-color:#f4f4f4;
+}
+
+header{
+    background:#000000;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+nav{
+    background:#1e90ff;
+    padding:10px;
+    text-align:center;
+}
+
+nav a{
+    color:black;
+    margin:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.container{
+    padding:20px;
+}
+
+.products{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+}
+
+.product{
+    background:white;
+    width:220px;
+    margin:15px;
+    padding:15px;
+    text-align:center;
+    border-radius:8px;
+    box-shadow:0px 0px 10px gray;
+}
+
+.product img{
+    width:200px;
+    height:200px;
+}
+
+button{
+    background:#220000;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#218838;
+}
+
+footer{
+    background:#0a3d62;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+.contact-form{
+    position:fixed;
+    top:0;
+    right:-300px;
+    width:300px;
+    height:100%;
+    background:white;
+    box-shadow:-2px 0px 10px gray;
+    padding:20px;
+    transition:0.5s;
+}
+
+.contact-form input, .contact-form textarea{
+    width:90%;
+    margin:10px;
+    padding:8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>ANSHHAA Electronics Store</h1>
+<p>TRUSTED PEOPLE ARE ALLOW</p>
+<p>24 hrs at your service</p>	
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Products</a>
+<a href="#">Offers</a>
+<a onclick="openForm()">Contact Us</a>
+</nav>
+
+<div class="container">
+
+<h2>Our Products</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://tse1.mm.bing.net/th/id/OIP.FR4gF8S_bZ1nAdfvX1_CYQHaHa?pid=Api&P=0&h=180">
+</img>
+<h3>iphone 17 pro max </h3>
+<p>Price: ₹1,49999</p>
+<button>Buy Now</button>
+</div>
+
+<div class="product">
+<img src="https://tse3.mm.bing.net/th/id/OIP.zOKK8-LDAsgkMhiIHAIpPwHaFm?pid=Api&P=0&h=180">
+<h3>Laptop</h3>
+<p>Price: ₹45,000</p>
+<button>Buy Now</button>
+</div>
+
+<div class="product">
+<img src="https://tse3.mm.bing.net/th/id/OIP.GShjnzRvTYIzWGwTlEbhJQHaE7?pid=Api&P=0&h=180">
+<h3>Headphones</h3>
+<p>Price: ₹2,000</p>
+<button>Buy Now</button>
+</div>
+
+<div class="product">
+<img src="https://tse3.mm.bing.net/th/id/OIP.9nAQZ8cnxNNa68IFrcal0QHaEo?pid=Api&P=0&h=180">
+<h3>Smart Watch</h3>
+<p>Price: ₹3,500</p>
+<button>Buy Now</button>
+
+
+</div>
+
+</div>
+
+</div>
+<div id="formBox" class="contact-form">
+<h2>Contact Us Form</h2>
+<p>Enter your details</p>
+
+<input type="text" id="name" placeholder="Name"><br>
+
+<input type="email" id="email" placeholder="Email Address"><br>
+
+<textarea placeholder="Message"></textarea><br>
+
+
+<button onclick="submitForm()">submit</button>
+</div>
+<footer>
+<p>© 2026 Anshhaa Electronics Store | All Rights Reserved</p>
+</footer>
+
+<script>
+function openForm(){
+    document.getElementById("formBox").style.right = "0";
+}
+
+function submitForm(){
+
+    var name = document.getElementById("name");
+    var email = document.getElementById("email");
+
+    
+    if(name.value == ""){
+        alert("Please enter your name");
+        name.focus();
+    }
+else if(!isNaN(name.value)){
+    alert("Numbers are not allowed in name");
+    name.focus();
+}
+
+    else if(email.value == ""){
+        alert("Please enter your email");
+        email.focus();
+    }
+
+    else if(email.value.indexOf("@") == -1){
+        alert("Please enter valid email");
+        email.focus();
+    }
+
+    else{
+        alert("Form Submitted Successfully Thankyou");
+        document.getElementById("formBox").style.right = "-300px";
+    }
+}
+</script></body>
+</html>
